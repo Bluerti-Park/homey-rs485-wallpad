@@ -1,0 +1,38 @@
+{
+  "id": "set_away",
+  "title": {
+    "en": "Set away mode",
+    "ko": "외출 모드 설정"
+  },
+  "titleFormatted": {
+    "en": "Set away mode [[mode]]",
+    "ko": "외출 모드 [[mode]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=thermostat"
+    },
+    {
+      "type": "dropdown",
+      "name": "mode",
+      "values": [
+        {
+          "id": "on",
+          "label": {
+            "en": "On",
+            "ko": "켜기"
+          }
+        },
+        {
+          "id": "off",
+          "label": {
+            "en": "Off",
+            "ko": "끄기"
+          }
+        }
+      ]
+    }
+  ]
+}

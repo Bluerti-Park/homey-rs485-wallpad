@@ -1,0 +1,21 @@
+{
+  "name": "com.blue-park.rs485",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Korean apartment wallpad (RS485 over EW11 TCP) for Homey",
+  "scripts": {
+    "test": "node --test test/",
+    "validate": "homey app validate"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "homey": "^3.0.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bluerti-Park/homey-rs485-wallpad.git"
+  }
+}

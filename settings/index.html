@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+</head>
+<body>
+  <h1 class="homey-title" data-i18n="title">RS485 Wallpad</h1>
+  <fieldset class="homey-form-fieldset">
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="host">EW11 IP</label>
+      <input class="homey-form-input" id="host" type="text" placeholder="192.168.0.50" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="port">Port</label>
+      <input class="homey-form-input" id="port" type="text" placeholder="8899" />
+    </div>
+    <div class="homey-form-group">
+      <label class="homey-form-label" for="config">homenet_bridge YAML (비우면 기본 프리셋)</label>
+      <textarea class="homey-form-textarea" id="config" rows="12"></textarea>
+    </div>
+  </fieldset>
+  <button id="save" class="homey-button-primary-full">Save</button>
+  <script>
+    function onHomeyReady(Homey) {
+      const ids = ['host', 'port', 'config'];
+      ids.forEach((k) => Homey.get(k, (e, v) => { if (!e && v) document.getElementById(k).value = v; }));
+      document.getElementById('save').addEventListener('click', () => {
+        let n = ids.length;
+        ids.forEach((k) => Homey.set(k, document.getElementById(k).value, () => {
+          if (--n === 0) Homey.alert('Saved');
+        }));
+      });
+      Homey.ready();
+    }
+  </script>
+</body>
+</html>

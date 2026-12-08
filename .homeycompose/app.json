@@ -1,0 +1,44 @@
+{
+  "id": "com.blue-park.rs485",
+  "version": "0.5.0",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "RS485 Wallpad (Korea)",
+    "ko": "RS485 월패드 (한국 아파트)"
+  },
+  "description": {
+    "en": "Control a Korean apartment wallpad (RS485) via an EW11 gateway: lights, outlets, heating, meters, elevator call, doorphone bell.",
+    "ko": "한국 아파트 월패드(RS485)를 EW11 게이트웨이로 제어: 조명, 콘센트, 난방, 검침, 엘리베이터 호출, 도어폰 벨 (이지빌/자이 검증)"
+  },
+  "category": [
+    "appliances"
+  ],
+  "permissions": [],
+  "brandColor": "#2b6cb0",
+  "author": {
+    "name": "Blue Park"
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "postCommand": {
+      "method": "POST",
+      "path": "/command"
+    }
+  },
+  "source": "https://github.com/Bluerti-Park/homey-rs485-wallpad",
+  "bugs": {
+    "url": "https://github.com/Bluerti-Park/homey-rs485-wallpad/issues"
+  }
+}

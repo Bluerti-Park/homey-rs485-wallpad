@@ -1,0 +1,19 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Gas valve closed",
+    "ko": "가스 밸브 잠김"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "titleTrue": {
+    "en": "Closed",
+    "ko": "잠김"
+  },
+  "titleFalse": {
+    "en": "Open",
+    "ko": "열림"
+  },
+  "insights": false
+}

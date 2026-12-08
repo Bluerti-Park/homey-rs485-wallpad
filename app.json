@@ -1,0 +1,501 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.blue-park.rs485",
+  "version": "0.5.0",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "RS485 Wallpad (Korea)",
+    "ko": "RS485 월패드 (한국 아파트)"
+  },
+  "description": {
+    "en": "Control a Korean apartment wallpad (RS485) via an EW11 gateway: lights, outlets, heating, meters, elevator call, doorphone bell.",
+    "ko": "한국 아파트 월패드(RS485)를 EW11 게이트웨이로 제어: 조명, 콘센트, 난방, 검침, 엘리베이터 호출, 도어폰 벨 (이지빌/자이 검증)"
+  },
+  "category": [
+    "appliances"
+  ],
+  "permissions": [],
+  "brandColor": "#2b6cb0",
+  "author": {
+    "name": "Blue Park"
+  },
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "postCommand": {
+      "method": "POST",
+      "path": "/command"
+    }
+  },
+  "source": "https://github.com/Bluerti-Park/homey-rs485-wallpad",
+  "bugs": {
+    "url": "https://github.com/Bluerti-Park/homey-rs485-wallpad/issues"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "doorbell_rang",
+        "title": {
+          "en": "The doorbell rang",
+          "ko": "현관 도어폰 벨이 울렸을 때"
+        },
+        "hint": {
+          "en": "Works without adding the Doorphone Bell device.",
+          "ko": "도어폰 벨 기기를 추가하지 않아도 동작합니다."
+        }
+      },
+      {
+        "id": "ew11_connection_lost",
+        "title": {
+          "en": "EW11 connection lost",
+          "ko": "EW11 연결이 끊어졌을 때"
+        },
+        "hint": {
+          "en": "Fires when the app loses its connection to the EW11 gateway.",
+          "ko": "월패드 게이트웨이(EW11)와의 연결이 끊어지면 실행됩니다."
+        }
+      },
+      {
+        "id": "ew11_connection_restored",
+        "title": {
+          "en": "EW11 connection restored",
+          "ko": "EW11 연결이 복구되었을 때"
+        }
+      }
+    ],
+    "conditions": [
+      {
+        "id": "clock_drift_exceeds",
+        "title": {
+          "en": "Wallpad clock is off by more than ...",
+          "ko": "월패드 시계 오차가 다음 초 이상"
+        },
+        "titleFormatted": {
+          "en": "Wallpad clock is off by !{{at least|less than}} [[seconds]] s",
+          "ko": "월패드 시계 오차가 [[seconds]]초 !{{이상|미만}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=meter"
+          },
+          {
+            "type": "number",
+            "name": "seconds",
+            "min": 1,
+            "placeholder": {
+              "en": "10",
+              "ko": "10"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ew11_connected",
+        "title": {
+          "en": "EW11 is !{{connected|disconnected}}",
+          "ko": "EW11이 !{{연결됨|연결 끊김}}"
+        }
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_away",
+        "title": {
+          "en": "Set away mode",
+          "ko": "외출 모드 설정"
+        },
+        "titleFormatted": {
+          "en": "Set away mode [[mode]]",
+          "ko": "외출 모드 [[mode]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=thermostat"
+          },
+          {
+            "type": "dropdown",
+            "name": "mode",
+            "values": [
+              {
+                "id": "on",
+                "label": {
+                  "en": "On",
+                  "ko": "켜기"
+                }
+              },
+              {
+                "id": "off",
+                "label": {
+                  "en": "Off",
+                  "ko": "끄기"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Doorphone Bell",
+        "ko": "도어폰 벨"
+      },
+      "class": "doorbell",
+      "capabilities": [
+        "alarm_generic"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic": {
+          "title": {
+            "en": "Bell ringing",
+            "ko": "벨 울림"
+          }
+        }
+      },
+      "images": {
+        "small": "/drivers/doorbell/assets/images/small.png",
+        "large": "/drivers/doorbell/assets/images/large.png",
+        "xlarge": "/drivers/doorbell/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "doorbell"
+    },
+    {
+      "name": {
+        "en": "Elevator Call",
+        "ko": "엘리베이터 호출"
+      },
+      "class": "button",
+      "capabilities": [
+        "button"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/elevator/assets/images/small.png",
+        "large": "/drivers/elevator/assets/images/large.png",
+        "xlarge": "/drivers/elevator/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "capabilitiesOptions": {
+        "button": {
+          "title": {
+            "en": "Call elevator",
+            "ko": "엘리베이터 호출"
+          }
+        }
+      },
+      "id": "elevator"
+    },
+    {
+      "name": {
+        "en": "Gas Valve",
+        "ko": "가스 밸브"
+      },
+      "class": "other",
+      "capabilities": [
+        "button",
+        "rs485_gas_closed"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/gasvalve/assets/images/small.png",
+        "large": "/drivers/gasvalve/assets/images/large.png",
+        "xlarge": "/drivers/gasvalve/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "capabilitiesOptions": {
+        "button": {
+          "title": {
+            "en": "Close gas valve",
+            "ko": "가스 잠그기"
+          }
+        }
+      },
+      "id": "gasvalve"
+    },
+    {
+      "name": {
+        "en": "Wallpad Light",
+        "ko": "월패드 조명"
+      },
+      "class": "light",
+      "capabilities": [
+        "onoff"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/light/assets/images/small.png",
+        "large": "/drivers/light/assets/images/large.png",
+        "xlarge": "/drivers/light/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "light"
+    },
+    {
+      "name": {
+        "en": "Wallpad Meter",
+        "ko": "월패드 검침"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_power",
+        "meter_power",
+        "meter_water",
+        "meter_gas",
+        "rs485_wallpad_time",
+        "rs485_clock_drift"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/meter/assets/images/small.png",
+        "large": "/drivers/meter/assets/images/large.png",
+        "xlarge": "/drivers/meter/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "meter"
+    },
+    {
+      "name": {
+        "en": "Wallpad Outlet",
+        "ko": "월패드 콘센트"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff",
+        "measure_power"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/outlet/assets/images/small.png",
+        "large": "/drivers/outlet/assets/images/large.png",
+        "xlarge": "/drivers/outlet/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "outlet"
+    },
+    {
+      "name": {
+        "en": "Wallpad Heating",
+        "ko": "월패드 난방"
+      },
+      "class": "thermostat",
+      "capabilities": [
+        "onoff",
+        "target_temperature",
+        "measure_temperature",
+        "rs485_away"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/thermostat/assets/images/small.png",
+        "large": "/drivers/thermostat/assets/images/large.png",
+        "xlarge": "/drivers/thermostat/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "capabilitiesOptions": {
+        "target_temperature": {
+          "min": 5,
+          "max": 40,
+          "step": 1
+        }
+      },
+      "id": "thermostat"
+    }
+  ],
+  "capabilities": {
+    "rs485_away": {
+      "type": "boolean",
+      "title": {
+        "en": "Away mode",
+        "ko": "외출 모드"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": false
+    },
+    "rs485_clock_drift": {
+      "type": "number",
+      "title": {
+        "en": "Wallpad clock drift",
+        "ko": "월패드 시계 오차"
+      },
+      "units": {
+        "en": "s",
+        "ko": "초"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
+    "rs485_gas_closed": {
+      "type": "boolean",
+      "title": {
+        "en": "Gas valve closed",
+        "ko": "가스 밸브 잠김"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "titleTrue": {
+        "en": "Closed",
+        "ko": "잠김"
+      },
+      "titleFalse": {
+        "en": "Open",
+        "ko": "열림"
+      },
+      "insights": false
+    },
+    "rs485_wallpad_time": {
+      "type": "string",
+      "title": {
+        "en": "Wallpad clock",
+        "ko": "월패드 시각"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false
+    }
+  }
+}

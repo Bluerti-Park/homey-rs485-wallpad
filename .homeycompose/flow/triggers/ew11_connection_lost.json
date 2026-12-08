@@ -1,0 +1,11 @@
+{
+  "id": "ew11_connection_lost",
+  "title": {
+    "en": "EW11 connection lost",
+    "ko": "EW11 연결이 끊어졌을 때"
+  },
+  "hint": {
+    "en": "Fires when the app loses its connection to the EW11 gateway.",
+    "ko": "월패드 게이트웨이(EW11)와의 연결이 끊어지면 실행됩니다."
+  }
+}

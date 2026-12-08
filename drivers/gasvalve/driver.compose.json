@@ -1,0 +1,43 @@
+{
+  "name": {
+    "en": "Gas Valve",
+    "ko": "가스 밸브"
+  },
+  "class": "other",
+  "capabilities": [
+    "button",
+    "rs485_gas_closed"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "capabilitiesOptions": {
+    "button": {
+      "title": {
+        "en": "Close gas valve",
+        "ko": "가스 잠그기"
+      }
+    }
+  }
+}

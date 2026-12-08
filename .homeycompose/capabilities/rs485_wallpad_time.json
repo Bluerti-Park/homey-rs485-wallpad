@@ -1,0 +1,11 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Wallpad clock",
+    "ko": "월패드 시각"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false
+}

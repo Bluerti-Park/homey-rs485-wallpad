@@ -1,0 +1,27 @@
+{
+  "id": "clock_drift_exceeds",
+  "title": {
+    "en": "Wallpad clock is off by more than ...",
+    "ko": "월패드 시계 오차가 다음 초 이상"
+  },
+  "titleFormatted": {
+    "en": "Wallpad clock is off by !{{at least|less than}} [[seconds]] s",
+    "ko": "월패드 시계 오차가 [[seconds]]초 !{{이상|미만}}"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=meter"
+    },
+    {
+      "type": "number",
+      "name": "seconds",
+      "min": 1,
+      "placeholder": {
+        "en": "10",
+        "ko": "10"
+      }
+    }
+  ]
+}

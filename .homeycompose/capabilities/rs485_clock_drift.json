@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Wallpad clock drift",
+    "ko": "월패드 시계 오차"
+  },
+  "units": {
+    "en": "s",
+    "ko": "초"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true
+}

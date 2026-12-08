@@ -1,0 +1,11 @@
+{
+  "id": "doorbell_rang",
+  "title": {
+    "en": "The doorbell rang",
+    "ko": "현관 도어폰 벨이 울렸을 때"
+  },
+  "hint": {
+    "en": "Works without adding the Doorphone Bell device.",
+    "ko": "도어폰 벨 기기를 추가하지 않아도 동작합니다."
+  }
+}
